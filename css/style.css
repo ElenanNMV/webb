@@ -1,0 +1,305 @@
+:root {
+    --font-sans: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+    --font-serif: Georgia, Cambria, "Times New Roman", Times, serif;
+
+    --brand: #335cff;
+    --brand-600: #2748cc;
+    --bg: #0b0c10;
+    --panel: #11131a;
+    --muted: #6b7280;
+    --text: #e5e7eb;
+    --text-strong: #f8fafc;
+    --border: #1f2330;
+
+    --radius: 16px;
+    --container: 1100px;
+    --space-1: 6px;
+    --space-2: 10px;
+    --space-3: 14px;
+    --space-4: 20px;
+    --space-5: 28px;
+    --space-6: 40px;
+}
+html, body{
+    height: 100%;
+}
+body{
+    font-family: var(--font-sans);
+    line-height: 1.55;
+    color: var(--text);
+    background: linear-gradient(180deg, #0a0a10 0%, #0e1118 100%);
+}
+a{
+    color: inherit;
+    text-decoration: none;
+}
+footer{
+    border-top: 1px solid var(--border);
+    background: rgba(0, 0, 0, .25);
+    padding: var(--space-6) 0;
+}
+.container{
+    max-width: var(--container);
+    margin-inline: auto;
+    padding-inline: var(--space-4);
+}
+.btn{
+    display: inline-block;
+    padding: 0.7rem 1rem;
+    border-radius: 12px;
+    background: var(--brand);
+    color: white;
+    font-weight: 600;
+    border: none;
+}
+.btn:hover{
+    background: var(--brand-600);
+}
+.card{
+    border-radius: var(--radius);
+    background: var(--panel);
+    border: 1px solid var(--border);
+}
+header.top{
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    backdrop-filter: saturate(180%) blur(10px);
+    background: rgba(15,15,25,0.8);
+    border-bottom: 1px solid var(--border);
+}
+.top__bar{
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    padding: var(--space-3) 0;
+}
+.brand{
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 800;
+    letter-spacing: 0.3px;
+
+}
+.brand__logo{
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: conic-gradient(from 210deg, var(--brand), #700ebb, #04e1ec, var(--brand));
+}
+.top__right{
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+}
+nav.primary{
+    border-top: 1px solid var(--border);
+}
+.nav__list{
+    display: flex;
+    gap: 2px;
+    list-style: none;
+    padding: 6px 0;
+}
+.nav__link{
+    display: block;
+    padding: .65rem .9rem;
+    border-radius: 10px;
+    color: var(--text);
+    border: 1px solid rgba(0, 0, 0, 0);
+    transition: .5s;
+}
+.nav__link.is_active, .nav__link:hover{
+    background: var(--border);
+    border: 1px solid var(--border);
+}
+.hero{
+    padding: var(--space-6) 0;
+    display: grid;
+    grid-template-columns: 1.15fr .85fr;
+    gap: var(--space-6);
+    align-items: center;
+}
+
+.hero h1{
+    margin: 0 0 var(--space-3) 0;
+    font-size: 48px;
+    line-height: 1.5;
+
+}
+.hero p{
+    margin: 0 0 var(--space-4) 0;
+    color: var(--muted);
+}
+.hero__panel{
+    aspect-ratio: 16/10;
+    width: 100%;
+    height: 100%;
+    background: url("../images/hero_panel_image..webp");
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+.features{
+    display: flex;
+    justify-content: space-evenly;
+    gap: var(--space-2);
+}
+.features__card{
+    padding: var(--space-4);
+}
+.card__icon{
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+}
+
+.about_us {
+    display: grid;
+    grid-template-columns:2fr 1fr;
+    gap: var(--space-4);
+    padding: 0 0 var(--space-6);
+    margin-top: var(--space-6);
+}
+
+.about__article {
+    padding: var(--space-4)
+}
+
+.about__article h2 {
+    margin: .2rem 0 .8rem
+}
+
+.about__article p {
+    margin: 0 0 .8rem;
+    color: var(--muted)
+}
+
+.about__right {
+    display: grid;
+    gap: var(--space-4)
+}
+
+.widget {
+    display: flex;
+    flex-direction: column;
+    padding: var(--space-4)
+}
+
+.widget h4 {
+    margin: .2rem 0 .6rem
+}
+.footer__grid{
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: var(--space-4);
+}
+.burger-menu-icon{
+    display: none;
+}
+.burger-menu{
+    display: none;
+}
+@media (max-width: 900px){
+    .hero{
+        padding: var(--space-6);
+        grid-template-columns: 1fr;
+    }
+    .about_us{
+        padding: var(--space-6);
+    }
+    .features{
+        flex-wrap: wrap;
+    }
+    .features__card{
+        width: 90%;
+    }
+    .footer__grid{
+        grid-template-columns: 1fr 1fr;
+    }
+}
+@media (max-width: 600px)  {
+    .footer__grid{
+        grid-template-columns: 1fr;
+    }
+}
+@media (max-width: 425px) {
+    header{
+        display: none;
+    }
+    .about_us{
+        grid-template-columns: 1fr;
+    }
+    footer nav{
+        display: none;
+    }
+    .burger-menu-icon{
+        display: flex;
+        position: fixed;
+        top: 15px;
+        right: 15px;
+        width: 50px;
+        height: 50px;
+        z-index: 15;
+        flex-direction: column;
+        align-items: center;
+        justify-content: space-evenly;
+    }
+    .burger-menu-icon > div { 
+        position: absolute;
+        height: 3px;
+        width: 70%;
+        background: white;
+        border-radius: 2px;
+        transition: 0.5s;
+    }
+    .burger-menu-icon > div:nth-of-type(1){
+        margin-bottom: 30px;
+    }
+    .burger-menu-icon > div:nth-of-type(2){
+        margin-right: 0;
+        opacity: 100;
+    }
+
+    .burger-menu-icon > div:nth-of-type(3){
+        margin-top: 30px;
+     }   
+     .burger-menu-is-active{
+        .burger-menu-icon > div:nth-of-type(1){
+            margin-bottom: 0;
+            transform: rotate(45deg);
+        }
+        .burger-menu-icon > div:nth-of-type(2){
+            margin-right: 50px;
+            opacity: 0;
+        }
+        .burger-menu-icon > div:nth-of-type(3){
+            margin-top: 0;
+            transform: rotate(-45deg);
+        } 
+    }  
+    .burger-menu{
+        display: flex;
+        position: fixed;
+        top: 0;
+        right: -500px;
+        height: 100%;
+        width: 100%;
+        background: rgba(0, 0, 0, .92);
+        flex-direction: column;
+        transition: 1s;
+    }
+    .burger-menu .top__bar{
+        padding: var(--space-4);
+    }
+    .burger-menu .top__right{
+        margin: auto;
+    }
+    .burger-menu-is-active .burger-menu{
+        right: 0;
+    }
+    .burger-menu-is-active {
+        overflow: hidden;
+    }
+}
